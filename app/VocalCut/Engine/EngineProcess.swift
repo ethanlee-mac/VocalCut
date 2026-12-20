@@ -65,8 +65,8 @@ final class EngineProcess {
     private var exitStatus: Int32?
 
     private let logLock = NSLock()
-    private let stdoutQueue = DispatchQueue(label: "com.borasarang.vocalcut.engine.stdout")
-    private let stderrQueue = DispatchQueue(label: "com.borasarang.vocalcut.engine.stderr")
+    private let stdoutQueue = DispatchQueue(label: "com.ethanlee.vocalcut.engine.stdout")
+    private let stderrQueue = DispatchQueue(label: "com.ethanlee.vocalcut.engine.stderr")
 
     init(request: EngineRequest, location: EngineLocation) {
         var request = request

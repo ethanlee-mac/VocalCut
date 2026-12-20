@@ -27,16 +27,13 @@
 | S10 | Serato Stems | https://support.serato.com/hc/en-us/articles/5700968326927-Stems-Overview · https://support.serato.com/hc/en-us/articles/5700921209615-Using-Stems | 실시간 4파트·Stems FX·사전 준비 |
 | S11 | djay Pro Neural Mix | https://help.algoriddim.com/user-manual/djay-pro-mac/performance-tools/stems | 실시간 4파트·PRO 구독·Apple silicon 최대 품질 |
 | S12 | Demucs README + 로컬 CLI | https://github.com/facebookresearch/demucs · `engine/.venv/bin/python -m demucs --help` | 6소스 모델·`--two-stems`·flac/mp3·배치 |
-| S10 | LALAL.AI | https://www.lalal.ai/ · https://www.lalal.ai/stem-splitter/ · https://www.lalal.ai/desktop-app/ | 온라인·10스템·배치·데스크톱 |
-| S11 | Serato Stems | (추가 확인) | — |
-| S12 | djay Pro Neural Mix | (추가 확인) | — |
-| S13 | Demucs CLI | https://github.com/facebookresearch/demucs | CLI 옵션 |
+| S13 | LALAL.AI | https://www.lalal.ai/ · https://www.lalal.ai/stem-splitter/ · https://www.lalal.ai/desktop-app/ | 온라인·10스템·배치·데스크톱 |
 
 ## 1. 조사 요약
 
 - **결론(추측)**: macOS·완전 오프라인·계정 없음·4스템을 동시에 만족하는 경쟁 앱은 사실상 Logic Pro(DAW)와 UVR5뿐이다. VocalCut의 차별점은 "가벼운 단일 목적 앱 + 오프라인 + 계정 없음"이며, 기능 경쟁력은 **결과물 후처리(믹스·포맷·이름)**와 **반복 작업 편의(알림·이력·프리셋)**에서 나온다.
 - **UVR6는 2026-12 현재 Windows 전용**이고 Mac 버전은 "곧"이라고만 표기되어 있다(사실, S1). macOS 네이티브라는 점 자체가 아직 유효한 차별점이다.
-- **Moises/LALAL.AI는 클라우드·계정·구독**이 전제라서 기능은 풍부하지만 이식 대상이 아니다(사실, S5·S10).
+- **Moises/LALAL.AI는 클라우드·계정·구독**이 전제라서 기능은 풍부하지만 이식 대상이 아니다(사실, S5·S13).
 - **Logic/RX/RipX는 DAW·편집기급**이라 분리 자체보다 편집·후처리가 강점이다. 개인용 앱이 전부 따라갈 필요는 없고, "분리 후 바로 듣고 내보내는" 흐름만 가져오면 된다(추측).
 
 ## 2. 제품별 기능 표
@@ -87,8 +84,8 @@
 
 ### 2.4 LALAL.AI
 
-- **사실(S10)**: 온라인 스템 분리 서비스. 보컬/반주, 스템 스플리터(보컬·반주·드럼·베이스·기타·신스·현/관악), 보이스 클리너, 에코/리버브 제거, 리드/백 보컬 분리. Windows/macOS/Linux 데스크톱 앱, iOS/Android, VST, API/SDK.
-- **사실(S10)**: **오디오·비디오 파일 배치 처리**, WAV/FLAC/MP3 등, 원본과 같은 포맷 export, 무손실 품질. 데스크톱 앱은 배치 업로드·미리듣기·파일 정리.
+- **사실(S13)**: 온라인 스템 분리 서비스. 보컬/반주, 스템 스플리터(보컬·반주·드럼·베이스·기타·신스·현/관악), 보이스 클리너, 에코/리버브 제거, 리드/백 보컬 분리. Windows/macOS/Linux 데스크톱 앱, iOS/Android, VST, API/SDK.
+- **사실(S13)**: **오디오·비디오 파일 배치 처리**, WAV/FLAC/MP3 등, 원본과 같은 포맷 export, 무손실 품질. 데스크톱 앱은 배치 업로드·미리듣기·파일 정리.
 - **추측**: 데스크톱 앱 파일명이 `..._online.exe`이고 "Local Processing SDK"를 별도 판매하므로 **일반 데스크톱 앱은 서버 처리**다. 계정·크레딧 필요.
 - **미확인**: 완료 알림, 세션 복원, 모델 선택, 피치/템포(제품 페이지 추가 확인 필요).
 

@@ -18,6 +18,10 @@
 
 **English** | [한국어](#한국어)
 
+<p align="center">
+  <img src="docs/assets/screenshot-queue.png" width="720" alt="VocalCut main window with a song queued">
+</p>
+
 ---
 
 VocalCut is a small native macOS app that splits an audio file into **vocals** and **instrumental** tracks using [Demucs](https://github.com/adefossez/demucs) (`htdemucs`, two-stem mode). Everything runs on your Mac — the app bundles its own Python runtime, PyTorch, the model checkpoint, and static ffmpeg, so there is nothing else to install and no network access at runtime.
@@ -36,6 +40,15 @@ VocalCut is a small native macOS app that splits an audio file into **vocals** a
 |---|---|
 | mp3, wav, m4a, flac, … | 44.1 kHz / 16-bit / stereo WAV |
 
+## Screenshots
+
+<p>
+  <img src="docs/assets/screenshot-empty.png" width="48%" alt="VocalCut with an empty queue">
+  <img src="docs/assets/screenshot-queue.png" width="48%" alt="VocalCut with a song queued and ready to convert">
+</p>
+
+More on the [landing page](docs/index.html) (open `docs/index.html` in a browser, or serve the repo with GitHub Pages from `/docs`).
+
 ## Requirements
 
 - Apple Silicon Mac (arm64). **Intel Macs are not supported.**
@@ -43,7 +56,7 @@ VocalCut is a small native macOS app that splits an audio file into **vocals** a
 
 ## Install
 
-> A signed, notarized release is not published yet. For now, build from source — it takes one command after the prerequisites.
+> A signed, notarized release is not published yet — see [GitHub Releases](https://github.com/ethanlee-mac/VocalCut/releases) for updates. For now, build from source — it takes one command after the prerequisites.
 
 ### Build from source
 
@@ -53,7 +66,7 @@ Prerequisites: Xcode (with command line tools), Homebrew, `uv`, and `xcodegen`.
 xcode-select --install          # if Xcode is not installed yet
 brew install uv xcodegen
 
-git clone https://github.com/BoraSarang/VocalCut.git
+git clone https://github.com/ethanlee-mac/VocalCut.git
 cd VocalCut
 scripts/setup-dev.sh --install
 ```
@@ -134,7 +147,7 @@ See [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md) for moving the project to another M
 
 ## License
 
-[MIT](LICENSE) © 2026 BoraSarang
+[MIT](LICENSE) © 2026 Ethan Lee
 
 ---
 
@@ -162,7 +175,7 @@ Xcode, Homebrew, `uv`, `xcodegen`이 필요합니다.
 
 ```bash
 brew install uv xcodegen
-git clone https://github.com/BoraSarang/VocalCut.git
+git clone https://github.com/ethanlee-mac/VocalCut.git
 cd VocalCut
 scripts/setup-dev.sh --install   # Debug 앱을 ~/Applications에 설치
 ```
@@ -175,9 +188,10 @@ Release 빌드는 `scripts/setup-dev.sh` 후 `scripts/install.sh Release`를 실
 
 ### 문서
 
+- [`docs/index.html`](docs/index.html) — 랜딩 페이지 (영/한)
 - [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md) — 다른 Mac에서 이어서 개발하기
 - [`docs/plans/PLAN_v0.1.md`](docs/plans/PLAN_v0.1.md) — 마일스톤과 검증 기록
 
 ### 라이선스
 
-[MIT](LICENSE) © 2026 BoraSarang
+[MIT](LICENSE) © 2026 Ethan Lee

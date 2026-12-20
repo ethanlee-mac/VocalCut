@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## v0.2.1 — 2026-12-20
 
 - 타이틀바 브랜드를 본문 여백(28pt)에 정렬 — 숨김 타이틀바에서 신호등 아래로 내려온 브랜드가 78pt 인셋 때문에 본문보다 안쪽에서 시작하던 문제 (#1)
 - 내부 구조 리팩터링(동작 변화 없음): 엔진 래퍼를 `EngineEvent`·`EngineLocator`·`EngineProcess`로, 미리듣기/자르기 플레이어를 `Audio/`로, 설정 저장을 `SettingsStore`로 분리
 - Debug 엔진 경로를 저장소 폴더명 하드코딩에서 소스 위치 기준으로 변경 — 저장소 이름이 바뀌어도 개발 빌드가 엔진을 찾음
 - 문서: `docs/ARCHITECTURE.md` 추가, 경쟁 앱 8종 조사와 기능 후보 Top 8 정리(`docs/research/COMPETITORS_2026-12.md`)
+- 계획: v0.3 범위 확정 — ① 완료 알림 + Dock 진행률 ② 동영상 입력(mp4/mov/mkv 등) ③ MP3 320k 출력 + 원본 태그 유지. 상세는 `docs/plans/PLAN_v0.3.md` (구현 미착수)
+- 브랜드: GitHub 저장소를 `ethanlee-mac/VocalCut`, 저작권·라이선스를 `© 2026 Ethan Lee`로 통일하고 번들 ID를 `com.ethanlee.vocalcut`로 변경
+- 랜딩 페이지 `docs/index.html`(영/한) 추가, `README.md`에 스크린샷·문서·Releases 링크 반영
 
 ## v0.2.0 — 2026-12-12
 

@@ -28,7 +28,7 @@
 - **디코딩**: demucs가 `ffprobe`/`ffmpeg`를 PATH에서 찾으므로 **정적 ffmpeg·ffprobe(ffmpeg-static b6.1.1, arm64)를 번들 `Resources/engine/bin/`에 동봉**한다. 자르기 트림도 같은 바이너리 사용. Homebrew·시스템 ffmpeg 불필요.
 - **출력**: WAV 16-bit PCM 기본, 24-bit/FLAC 옵션.
 - **서명/배포**: Developer ID 서명 + 공증, **GitHub Releases 직접 배포**. 앱 스토어 금지(전역 HARD).
-- **번들 ID**: `com.borasarang.vocalcut` (기존 프로젝트 관례).
+- **번들 ID**: `com.ethanlee.vocalcut` (기존 프로젝트 관례).
 
 ## 3. 기능 정의
 

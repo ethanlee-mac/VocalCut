@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocalCut — Local vocal remover for macOS</title>
+<meta name="description" content="Drag in a song, get the voice — or just the instrumental. VocalCut runs Demucs entirely on your Mac. No upload, no account, no subscription.">
+<meta property="og:title" content="VocalCut — Local vocal remover for macOS">
+<meta property="og:description" content="Drag in a song, get the voice — or just the instrumental. 100% on-device.">
+<meta property="og:image" content="assets/screenshot-queue.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root{
+    --ink:#201d18;
+    --ink-2:#6f685e;
+    --ink-3:#a39b90;
+    --paper:#efece5;
+    --window:#fbfaf7;
+    --card:#ffffff;
+    --line:#e7e2d9;
+    --line-strong:#d8d1c6;
+    --accent:#d64a20;
+    --accent-ink:#a83614;
+    --accent-soft:#fbeae3;
+    --green:#2e7d4f;
+    --green-soft:#e8f4ec;
+    --shadow:0 34px 90px rgba(46,36,24,.24), 0 2px 10px rgba(46,36,24,.08);
+    --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--accent-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;color:var(--accent-ink);margin:0 0 14px;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(40px,6.2vw,72px);line-height:1.04;letter-spacing:-.025em}
+  h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12}
+  p{margin:0}
+  em{font-style:italic;color:var(--accent)}
+
+  /* nav */
+  header.nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(239,236,229,.86);
+    backdrop-filter:saturate(1.4) blur(14px);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid rgba(216,209,198,.6);
+  }
+  .nav-inner{display:flex;align-items:center;gap:20px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand img{width:28px;height:28px;border-radius:7px;box-shadow:0 1px 4px rgba(46,36,24,.18)}
+  .nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
+  .nav-links a{color:var(--ink-2);font-size:14.5px;font-weight:500}
+  .nav-links a:hover{color:var(--ink);text-decoration:none}
+  .lang{
+    display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;
+    padding:2px;background:var(--window);font-size:12.5px;font-weight:600;
+  }
+  .lang button{
+    border:0;background:transparent;color:var(--ink-2);font:inherit;
+    padding:4px 11px;border-radius:999px;cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--window)}
+
+  /* hero */
+  .hero{padding:84px 0 40px;text-align:center}
+  .hero .lede{max-width:620px;margin:22px auto 0;font-size:20px;line-height:1.55;color:var(--ink-2)}
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;
+    border:1px solid transparent;transition:transform .12s ease, background .12s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(214,74,32,.28)}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .btn-ghost{background:var(--window);color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink-3)}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{
+    font-size:13px;color:var(--ink-2);background:var(--window);
+    border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  }
+  .shot{
+    margin:56px auto 0;max-width:940px;
+    border-radius:16px;overflow:hidden;background:var(--window);
+    box-shadow:var(--shadow);border:1px solid rgba(216,209,198,.7);
+  }
+  .shot img{width:100%;height:auto}
+  .caption{text-align:center;font-size:13.5px;color:var(--ink-3);margin-top:14px}
+
+  /* sections */
+  section.block{padding:86px 0 0}
+  .section-head{max-width:660px;margin-bottom:36px}
+  .section-head p{color:var(--ink-2);margin-top:14px;font-size:18px}
+  .center-head{margin-left:auto;margin-right:auto;text-align:center}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 24px;box-shadow:0 1px 2px rgba(46,36,24,.04);
+  }
+  .card .ico{
+    width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent-ink);font-size:18px;margin-bottom:16px;
+  }
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--ink-2);font-size:15.5px;line-height:1.55}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+  .step{
+    background:var(--window);border:1px solid var(--line);border-radius:16px;padding:24px;
+  }
+  .step .num{
+    font-family:var(--serif);font-size:15px;font-weight:600;color:var(--accent-ink);
+    letter-spacing:.08em;margin-bottom:10px;
+  }
+  .step h3{font-size:19px;margin-bottom:6px}
+  .step p{color:var(--ink-2);font-size:15.5px}
+
+  /* shots */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  figure{margin:0}
+  .gallery img{
+    width:100%;height:auto;
+    border-radius:14px;border:1px solid rgba(216,209,198,.8);
+    box-shadow:0 18px 46px rgba(46,36,24,.14);
+  }
+
+  /* specs */
+  .specs{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:var(--window);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  }
+  .spec{padding:22px 26px;border-bottom:1px solid var(--line)}
+  .spec:nth-child(odd){border-right:1px solid var(--line)}
+  .spec:nth-last-child(-n+2){border-bottom:0}
+  .spec dt{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .spec dd{margin:4px 0 0;font-size:16.5px;font-weight:500}
+  .note{
+    margin-top:18px;font-size:14.5px;color:var(--ink-2);
+    background:var(--window);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:14px 18px;
+  }
+
+  /* download */
+  .download{
+    margin-top:86px;
+    background:var(--window);border:1px solid var(--line);border-radius:24px;
+    padding:56px 32px;text-align:center;box-shadow:var(--shadow);
+  }
+  .download img.appicon{width:84px;height:84px;border-radius:19px;margin:0 auto 22px;box-shadow:0 14px 30px rgba(46,36,24,.22)}
+  .download p{max-width:540px;margin:14px auto 0;color:var(--ink-2)}
+  .download .cta-row{margin-top:28px}
+  .download .fine{margin-top:20px;font-size:13.5px;color:var(--ink-3)}
+
+  footer{
+    margin-top:80px;border-top:1px solid var(--line-strong);
+    padding:28px 0 48px;color:var(--ink-2);font-size:14px;
+  }
+  .foot{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .foot .sep{margin-left:auto}
+  .foot a{color:var(--ink-2)}
+  .foot a:hover{color:var(--ink)}
+
+  @media (max-width:860px){
+    .grid,.steps{grid-template-columns:1fr 1fr}
+    .gallery{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    .nav-links a:not(.nav-keep){display:none}
+    .hero{padding-top:56px}
+    .grid,.steps{grid-template-columns:1fr}
+    .specs{grid-template-columns:1fr}
+    .spec{border-right:0 !important;border-bottom:1px solid var(--line) !important}
+    .spec:last-child{border-bottom:0 !important}
+    .download{padding:40px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="">
+      <span>VocalCut</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features" data-en="Features" data-ko="기능">Features</a>
+      <a href="#how" data-en="How it works" data-ko="사용법">How it works</a>
+      <a href="#screenshots" data-en="Screenshots" data-ko="스크린샷">Screenshots</a>
+      <a href="#download" data-en="Download" data-ko="다운로드">Download</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero wrap">
+    <p class="eyebrow" data-en="Local vocal remover for macOS" data-ko="맥 로컬 보컬 추출기">Local vocal remover for macOS</p>
+    <h1 data-en="Keep the voice.<br><em>Drop the rest.</em>" data-ko="목소리만,<br><em>깔끔하게.</em>">Keep the voice.<br><em>Drop the rest.</em></h1>
+    <p class="lede" data-en="Drag in a song and get the vocals — or just the instrumental. VocalCut runs the Demucs engine entirely on your Mac. No upload, no account, no subscription." data-ko="노래를 끌어다 놓으면 목소리만, 또는 반주만 남습니다. VocalCut은 Demucs 엔진을 맥 안에서만 돌립니다. 업로드도, 계정도, 구독도 없습니다.">Drag in a song and get the vocals — or just the instrumental. VocalCut runs the Demucs engine entirely on your Mac. No upload, no account, no subscription.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" id="hero-download" href="https://github.com/ethanlee-mac/VocalCut/releases" data-en="Download for macOS" data-ko="macOS용 다운로드">Download for macOS</a>
+      <a class="btn btn-ghost" href="https://github.com/ethanlee-mac/VocalCut" data-en="View on GitHub" data-ko="GitHub에서 보기">View on GitHub</a>
+    </div>
+    <div class="chips">
+      <span class="chip">macOS 14 Sonoma+</span>
+      <span class="chip">Apple Silicon</span>
+      <span class="chip" data-en="100% on-device" data-ko="100% 기기 내 처리">100% on-device</span>
+      <span class="chip">MIT</span>
+    </div>
+
+    <div class="shot">
+      <img src="assets/screenshot-queue.png" alt="VocalCut window with a song queued and ready to convert" width="2080" height="1600">
+    </div>
+  </div>
+
+  <section class="block wrap" id="features">
+    <div class="section-head">
+      <p class="eyebrow" data-en="Why VocalCut" data-ko="VocalCut인 이유">Why VocalCut</p>
+      <h2 data-en="A small Mac app that does one job well." data-ko="한 가지 일을 제대로 하는 작은 맥 앱.">A small Mac app that does one job well.</h2>
+      <p data-en="Built for people who need a clean stem quickly, without signing up for a cloud service." data-ko="클라우드 가입 없이 깔끔한 스템이 당장 필요한 사람을 위해 만들었습니다.">Built for people who need a clean stem quickly, without signing up for a cloud service.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">●</div>
+        <h3 data-en="Voice or instrumental" data-ko="목소리 또는 반주">Voice or instrumental</h3>
+        <p data-en="Vocals are written by default; turn on instrumental output in Settings when you want both stems." data-ko="기본은 목소리만 저장하고, 설정에서 반주 저장을 켜면 둘 다 남깁니다.">Vocals are written by default; turn on instrumental output in Settings when you want both stems.</p>
+      </div>
+      <div class="card">
+        <div class="ico">✂</div>
+        <h3 data-en="Trim on a real waveform" data-ko="실제 파형에서 구간 자르기">Trim on a real waveform</h3>
+        <p data-en="Preview the original, set start and end points, and separate only the section you need." data-ko="원곡을 미리 듣고 시작·끝을 지정해 필요한 구간만 분리합니다.">Preview the original, set start and end points, and separate only the section you need.</p>
+      </div>
+      <div class="card">
+        <div class="ico">♪</div>
+        <h3 data-en="Demucs-quality separation" data-ko="Demucs 품질의 분리">Demucs-quality separation</h3>
+        <p data-en="Powered by Demucs 4.1 (htdemucs, two stems). Filter-based tricks left the backing track behind — this doesn't." data-ko="Demucs 4.1(htdemucs, 2스템) 기반입니다. 필터 방식에서 배경음이 남던 문제가 없습니다.">Powered by Demucs 4.1 (htdemucs, two stems). Filter-based tricks left the backing track behind — this doesn't.</p>
+      </div>
+      <div class="card">
+        <div class="ico">◐</div>
+        <h3 data-en="Three quality presets" data-ko="세 가지 품질 프리셋">Three quality presets</h3>
+        <p data-en="Fast, Standard, or High — mapped to Demucs shifts 1 / 2 / 4. Choose how much time to trade for extra polish." data-ko="빠름·표준·고품질은 Demucs shifts 1/2/4에 대응합니다. 시간과 품질의 균형을 고르세요.">Fast, Standard, or High — mapped to Demucs shifts 1 / 2 / 4. Choose how much time to trade for extra polish.</p>
+      </div>
+      <div class="card">
+        <div class="ico">≡</div>
+        <h3 data-en="Preview mixer" data-ko="미리듣기 믹서">Preview mixer</h3>
+        <p data-en="Hear vocals and instrumental together with per-track gain, mute/solo, and an A/B crossfade against the original." data-ko="보컬과 반주를 함께 재생하며 트랙별 게인, 뮤트·솔로, 원곡과의 A/B 크로스페이드를 조절합니다.">Hear vocals and instrumental together with per-track gain, mute/solo, and an A/B crossfade against the original.</p>
+      </div>
+      <div class="card">
+        <div class="ico">▸</div>
+        <h3 data-en="Clean output, never overwritten" data-ko="덮어쓰지 않는 깔끔한 저장">Clean output, never overwritten</h3>
+        <p data-en="Files like Song (Vocals).wav land in ~/Music/VocalCut. Name collisions get a (2) suffix — your files stay intact." data-ko="‘원본 (보컬).wav’ 형태로 ~/Music/VocalCut에 저장합니다. 이름이 겹치면 (2)를 붙이고 원본은 건드리지 않습니다.">Files like Song (Vocals).wav land in ~/Music/VocalCut. Name collisions get a (2) suffix — your files stay intact.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="how">
+    <div class="section-head center-head">
+      <p class="eyebrow" data-en="Three steps" data-ko="세 단계">Three steps</p>
+      <h2 data-en="From song to stem in minutes." data-ko="노래에서 스템까지, 몇 분이면 충분합니다.">From song to stem in minutes.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3 data-en="Drop a file" data-ko="파일 끌어다 놓기">Drop a file</h3>
+        <p data-en="MP3, WAV, M4A, or FLAC. Drag it onto the window, or use the file picker." data-ko="MP3, WAV, M4A, FLAC을 지원합니다. 창에 끌어다 놓거나 파일 선택으로 추가하세요.">MP3, WAV, M4A, or FLAC. Drag it onto the window, or use the file picker.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3 data-en="Pick a preset" data-ko="프리셋 고르기">Pick a preset</h3>
+        <p data-en="Fast, Standard, or High — and trim the section first if you only need part of the track." data-ko="빠름·표준·고품질 중 고르고, 일부 구간만 필요하면 먼저 자르기로 범위를 정합니다.">Fast, Standard, or High — and trim the section first if you only need part of the track.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3 data-en="Press Start" data-ko="시작 누르기">Press Start</h3>
+        <p data-en="Watch the progress, cancel if you change your mind, then preview or open the finished file." data-ko="진행률을 지켜보다 마음이 바뀌면 취소하고, 끝난 파일은 미리 듣거나 바로 엽니다.">Watch the progress, cancel if you change your mind, then preview or open the finished file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="screenshots">
+    <div class="section-head">
+      <p class="eyebrow" data-en="Screenshots" data-ko="스크린샷">Screenshots</p>
+      <h2 data-en="Quiet, native, out of your way." data-ko="조용하고, 네이티브하고, 방해하지 않습니다.">Quiet, native, out of your way.</h2>
+    </div>
+    <div class="gallery">
+      <figure>
+        <img src="assets/screenshot-empty.png" alt="VocalCut with an empty queue" loading="lazy" width="2080" height="1600">
+        <p class="caption" data-en="Empty queue — drop a song to begin." data-ko="빈 큐 — 노래를 끌어다 놓으면 시작합니다.">Empty queue — drop a song to begin.</p>
+      </figure>
+      <figure>
+        <img src="assets/screenshot-queue.png" alt="VocalCut with a song queued and a Start button" loading="lazy" width="2080" height="1600">
+        <p class="caption" data-en="A song queued and ready to convert." data-ko="변환할 곡이 큐에 올라간 상태.">A song queued and ready to convert.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="requirements">
+    <div class="section-head">
+      <p class="eyebrow" data-en="Details" data-ko="세부 정보">Details</p>
+      <h2 data-en="What you need to know." data-ko="알아 두시면 좋은 것들.">What you need to know.</h2>
+    </div>
+    <dl class="specs">
+      <div class="spec">
+        <dt data-en="System" data-ko="시스템">System</dt>
+        <dd data-en="macOS 14 Sonoma or later" data-ko="macOS 14 Sonoma 이상">macOS 14 Sonoma or later</dd>
+      </div>
+      <div class="spec">
+        <dt data-en="Chip" data-ko="칩">Chip</dt>
+        <dd data-en="Apple Silicon (arm64)" data-ko="Apple Silicon (arm64)">Apple Silicon (arm64)</dd>
+      </div>
+      <div class="spec">
+        <dt data-en="Input" data-ko="입력">Input</dt>
+        <dd data-en="mp3, wav, m4a, flac, …" data-ko="mp3, wav, m4a, flac 등">mp3, wav, m4a, flac, …</dd>
+      </div>
+      <div class="spec">
+        <dt data-en="Output" data-ko="출력">Output</dt>
+        <dd data-en="44.1 kHz / 16-bit / stereo WAV in ~/Music/VocalCut" data-ko="44.1 kHz / 16-bit / 스테레오 WAV, ~/Music/VocalCut">44.1 kHz / 16-bit / stereo WAV in ~/Music/VocalCut</dd>
+      </div>
+      <div class="spec">
+        <dt data-en="Engine" data-ko="엔진">Engine</dt>
+        <dd data-en="Demucs 4.1 · PyTorch 2.15 · Python 3.12" data-ko="Demucs 4.1 · PyTorch 2.15 · Python 3.12">Demucs 4.1 · PyTorch 2.15 · Python 3.12</dd>
+      </div>
+      <div class="spec">
+        <dt data-en="Network" data-ko="네트워크">Network</dt>
+        <dd data-en="Not required — fully offline" data-ko="필요 없음 — 완전 오프라인">Not required — fully offline</dd>
+      </div>
+    </dl>
+    <p class="note" data-en="VocalCut is an early-stage, personal-use build. Builds are ad-hoc signed until Developer ID signing and notarization land, so a downloaded build may need right-click → Open the first time. Instrumental output is opt-in under Settings → Output, and 4-stem output is not in the UI yet." data-ko="VocalCut은 초기 단계의 개인용 빌드입니다. Developer ID 서명과 공증 전까지는 임시 서명 빌드라, 내려받은 앱은 처음 열 때 오른쪽 클릭 → 열기가 필요할 수 있습니다. 반주 저장은 설정 → 출력에서 켜는 옵션이고, 4스템 출력은 아직 UI에 없습니다.">VocalCut is an early-stage, personal-use build. Builds are ad-hoc signed until Developer ID signing and notarization land, so a downloaded build may need right-click → Open the first time. Instrumental output is opt-in under Settings → Output, and 4-stem output is not in the UI yet.</p>
+  </section>
+
+  <section class="wrap" id="download">
+    <div class="download">
+      <img class="appicon" src="assets/icon.png" alt="VocalCut app icon" width="168" height="168">
+      <p class="eyebrow" data-en="Free · MIT" data-ko="무료 · MIT">Free · MIT</p>
+      <h2 data-en="Try it on your next track." data-ko="다음 곡에 써 보세요.">Try it on your next track.</h2>
+      <p data-en="Download the latest build from GitHub Releases. Source code and issue tracker live on GitHub." data-ko="최신 빌드는 GitHub Releases에서 내려받으세요. 소스 코드와 이슈 트래커도 GitHub에 있습니다.">Download the latest build from GitHub Releases. Source code and issue tracker live on GitHub.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/ethanlee-mac/VocalCut/releases" data-en="Go to Releases" data-ko="Releases로 이동">Go to Releases</a>
+        <a class="btn btn-ghost" href="https://github.com/ethanlee-mac/VocalCut#readme" data-en="Read the README" data-ko="README 읽기">Read the README</a>
+      </div>
+      <p class="fine" data-en="Signed, notarized builds are coming. For now, the README has a one-command build-from-source guide. Distributed directly via GitHub Releases only — not on the App Store." data-ko="서명·공증 빌드는 준비 중입니다. 지금은 README의 한 줄 빌드 안내로 소스에서 설치할 수 있습니다. 모든 배포는 GitHub Releases 직접 배포로만 하며 앱 스토어에는 없습니다.">Signed, notarized builds are coming. For now, the README has a one-command build-from-source guide. Distributed directly via GitHub Releases only — not on the App Store.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Ethan Lee</span>
+    <span>·</span>
+    <a href="https://github.com/ethanlee-mac/VocalCut/blob/main/LICENSE">MIT License</a>
+    <span class="sep"></span>
+    <a href="https://github.com/ethanlee-mac/VocalCut" data-en="GitHub" data-ko="GitHub">GitHub</a>
+    <a href="https://github.com/ethanlee-mac/VocalCut/releases" data-en="Releases" data-ko="릴리스">Releases</a>
+    <a href="https://github.com/ethanlee-mac/VocalCut/issues" data-en="Issues" data-ko="이슈">Issues</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY = 'vocalcut.lang';
+  var buttons = document.querySelectorAll('.lang button');
+  var nodes = document.querySelectorAll('[data-en][data-ko]');
+
+  function apply(lang){
+    lang = lang === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute('data-lang', lang);
+    nodes.forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.innerHTML = v;
+    });
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    try { localStorage.setItem(KEY, lang); } catch(e) {}
+  }
+
+  var initial = null;
+  try { initial = localStorage.getItem(KEY); } catch(e) {}
+  if (!initial) {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q) initial = q;
+  }
+  if (initial === 'ko') apply('ko');
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+  });
+})();
+</script>
+</body>
+</html>
