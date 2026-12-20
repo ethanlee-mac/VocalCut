@@ -11,7 +11,7 @@
 - **design_profile**: **custom — warm paper** (아이보리 캔버스 + 잉크 블랙 + 시그널 오렌지 `#D64A20`, New York serif 강조. dynamic color 미사용, 시스템 UI는 native 유지)
 - **작업 모드 기본값**: 정식
 - **세션 모드**: 파일 모드 (bd 없음 → `.agent/SESSION.md` + `journal/`)
-- **bundleId**: `com.borasarang.vocalcut`
+- **bundleId**: `com.ethanlee.vocalcut`
 - **설치 위치**: `~/Applications/VocalCut.app` (홈 앱. `/Applications`·DerivedData 경로 실행 금지. `scripts/install.sh [Debug|Release]`로 빌드·설치)
 - **제품 성격**: **개인용 재사용 도구**. 계정·구독·클라우드 없음, 네트워크 요청 없음. 배포는 **GitHub Releases 직접 배포만**(Developer ID 서명 + 공증), **모든 앱 스토어 배포 금지**(전역 HARD).
 - **정본 계획**: `docs/plans/PLAN_v0.1.md`
